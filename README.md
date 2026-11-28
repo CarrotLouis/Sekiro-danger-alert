@@ -6,7 +6,7 @@ A Helldivers 2 Lua mod that displays a Sekiro-style danger icon above your Helld
 
 ## Current game compatibility
 
-As of 2026-11-06, 1.0.0 supports Steam build 25480438 with Bingus Shared Loader. MDL3 Preview dev.43 provides screen drawing and audio APIs. **HD2 Data Hub 0.6.0 still lacks the live enemy attack and targeting data required to restore the warning.** The checked interfaces and remaining requirements are documented in the [MDL3 compatibility investigation](docs/MDL3-COMPATIBILITY.md).
+As of 2026-11-29, 1.0.0 supports Steam build 25480438 with Bingus Shared Loader. MDL3 Preview dev.57 provides screen drawing and audio APIs. **HD2 Data Hub 0.6.6 still lacks the live enemy attack and targeting data required to restore the warning.** The checked interfaces and remaining requirements are documented in the [MDL3 compatibility investigation](docs/MDL3-COMPATIBILITY.md).
 
 ## Installation
 

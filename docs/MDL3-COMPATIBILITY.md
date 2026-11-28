@@ -2,13 +2,30 @@
 
 English / [简体中文](https://github.com/CarrotLouis/Sekiro-danger-alert/blob/main/docs/MDL3-COMPATIBILITY_cn.md)
 
-Initial review on 2026-11-01. Bundle rechecks on 2026-11-03 (dev.33) and 2026-11-06 (dev.43). Sekiro danger alert 1.0.0 targets Steam build 25480438.
+Initial review on 2026-11-01. Bundle rechecks on 2026-11-03 (dev.33), 2026-11-06 (dev.43) and 2026-11-29 (dev.57). Sekiro danger alert 1.0.0 targets Steam build 25480438.
 
 ## Result
 
-MDL3 dev.43 supplies public screen drawing and audio APIs. **HD2 Data Hub 0.6.0 still lacks the data that the attack detector needs**, including enemy ability and attack progress, authoritative or replicated attack targets, and updates when the attack changes or cancels. Following the player's head also requires a supported head position and projection path.
+MDL3 dev.57 supplies public screen drawing and audio APIs. **HD2 Data Hub 0.6.6 still lacks the data that the attack detector needs**, including enemy ability and attack progress, authoritative or replicated attack targets, and updates when the attack changes or cancels. Following the player's head also requires a supported head position and projection path.
 
 The supported route is to have Data Hub expose these observations, or obtain an explicitly authorized read-only native module from the MDL3 author. This report does not modify the loader, its authorization mechanism, the anti-cheat, or game memory. No replacement warning package has been produced.
+
+## dev.57 and Data Hub 0.6.6 recheck (2026-11-29)
+
+The supplied `MDL3-3.0.0-dev.57-preview-Data-Hub-0.6.6.zip` has SHA-256 `af33c00185f1cbdf4ee1cd6fee774094747dab0edc420864e41f046165496e67`. ZIP CRC and the DLL and loader patch hashes in `BUILD.json` pass verification. The Hub identifies itself as 0.6.6, API 1. Its Lua body has SHA-256 `834c52e4d18c6ddee9a46d6eb25bc3d797318bcb74361646d12dfd0f5e93c360`.
+
+The packaged field reference is still the byte-identical 0.6.0 document. This review also compared the actual public table and all 11 embedded native modules with 0.6.0. The public API has 24 functions. Its only new function is `HD2Data.set_rate(feature, hz, owner)`, which controls refresh rates for `stratagems`, `strikes`, `buffs`, `backpacks` and `lobby`. The 16 event names and Entity handle implementation are identical to 0.6.0.
+
+| Change since 0.6.0 | Scope |
+|---|---|
+| Build profiles | Adds `26568081` alongside `25988413` and `26251122`. The local Steam manifest reports `26568081`. |
+| Native event reader | Adds memory-region cache invalidation and shorter cache lifetimes for dynamic memory. Damage and death event payloads keep their existing meaning. |
+| Scheduling and diagnostics | Adds rate controls, budget recovery, step timing and counters. |
+| Drawing and audio | GUI documentation is byte-identical to dev.43. Audio documentation adds directions for the bundled conversion tools. The native bridge DLL remains byte-identical, version 0.4.5. |
+
+The player, local aiming, strike, enemy-pool, buff, backpack and lobby reader modules are byte-identical to 0.6.0. The changed event reader still emits damage after a health decrease. No new public observation exposes the active enemy ability, attack clock, AI target, client target replica, preparation state, cancellation or retargeting. The GUI guide still leaves world-to-screen projection to consumers.
+
+These are offline interface and archive findings. A baked profile matching the Steam manifest still requires live module and behavior validation. The remaining migration requirements below apply to 0.6.6.
 
 ## dev.43 and Data Hub 0.6.0 recheck (2026-11-06)
 
@@ -123,7 +140,7 @@ Consequently, the existence of `client`, owner objects or module-definition meth
 
 ## Interface request for the provider author
 
-The following is the **proposed data contract** for the attack observations still missing in Hub 0.6.0. A filtered snapshot or equivalent pre-attack event stream would both work, provided they include cancellation and retargeting updates.
+The following is the **proposed data contract** for the attack observations still missing in Hub 0.6.6. A filtered snapshot or equivalent pre-attack event stream would both work, provided they include cancellation and retargeting updates.
 
 | Required information | Purpose |
 |---|---|

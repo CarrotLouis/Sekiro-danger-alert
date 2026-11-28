@@ -6,7 +6,7 @@
 
 ## 当前游戏兼容情况
 
-截至 2026-11-06，1.0.0 适配 Steam build 25480438，使用 Bingus Shared Loader。MDL3 Preview dev.43 提供屏幕绘图和音频接口。**HD2 Data Hub 0.6.0 仍缺少恢复预警所需的敌方实时招式与索敌数据。** 已核实的接口和剩余需求见 [MDL3 兼容性研究](docs/MDL3-COMPATIBILITY_cn.md)。
+截至 2026-11-29，1.0.0 适配 Steam build 25480438，使用 Bingus Shared Loader。MDL3 Preview dev.57 提供屏幕绘图和音频接口。**HD2 Data Hub 0.6.6 仍缺少恢复预警所需的敌方实时招式与索敌数据。** 已核实的接口和剩余需求见 [MDL3 兼容性研究](docs/MDL3-COMPATIBILITY_cn.md)。
 
 ## 安装
 
